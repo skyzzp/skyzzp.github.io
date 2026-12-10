@@ -342,6 +342,7 @@ async function main() {
   const about = await loadPage(site, 'about');
   if (about) await emit(path.join('about', 'index.html'), T.renderAbout(site, about));
 
+  await emit(path.join('rss', 'index.html'), T.renderRss(site));
   await emit('404.html', T.render404(site));
 
   /* 搜索索引 */
@@ -387,7 +388,8 @@ ${feedItems}
   const urls = [`${site.abs('/')}`, `${site.abs('/archive/')}`, `${site.abs('/tags/')}`]
     .concat(site.tags.map((t) => site.abs(`/tags/${t.slug}/`)))
     .concat(site.posts.map((p) => site.abs(p.url)))
-    .concat(about ? [site.abs('/about/')] : []);
+    .concat(about ? [site.abs('/about/')] : [])
+    .concat(site.abs('/rss/'));
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
