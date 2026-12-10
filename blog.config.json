@@ -1,6 +1,6 @@
 {
   "title": "skyzzp的博客",
-  "subtitle": "Coding、Reading与Life",
+  "subtitle": "Coding、Reading and Life",
   "description": "记录学习、项目与一些不成熟的想法。",
   "author": "skyzzp",
   "email": "",
@@ -14,7 +14,7 @@
   "footerNote": "",
   "hero": {
     "eyebrow": "最近在写",
-    "title": "把想清楚的事<br><span class=\"accent\">写下来</span>。",
+    "title": "把乱七八糟的事<br><span class=\"accent\">记下来</span>。",
     "desc": "这里是我的数字家园：关于代码、阅读与生活的一些笔记，在纷乱的时代留一片清净。"
   },
   "about": {
