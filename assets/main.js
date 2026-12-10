@@ -353,16 +353,12 @@
     setTimeout(loadIndex, 2000);
   }
 
-  /* ---------------- Hero dither（像素点阵，跟随鼠标或触点） ---------------- */
+  /* ---------------- Hero dither（像素点阵，鼠标附近扩散） ---------------- */
   (function () {
     var cv = $('#dither');
-    if (!cv || !cv.getContext) return;
+    if (!cv || !cv.getContext || reduced) return;
     var ctx = cv.getContext('2d');
-    if (!ctx) return;
-    var hero = cv.parentElement;
-    var touchScreen = window.matchMedia('(any-pointer: coarse), (max-width: 760px)');
-    var pointer = null;
-    var drawPending = false;
+    var mx = -999, my = -999, dicking = false;
     function drawDither() {
       var host = cv.parentElement;
       if (!host) return;
@@ -377,12 +373,9 @@
       ctx.clearRect(0, 0, w, h);
       var dark = root.dataset.theme === 'dark';
       var cell = 9;
-      var showHighlight = touchScreen.matches || navigator.maxTouchPoints > 0;
-      var xFocus = pointer ? pointer.x : showHighlight ? w * 0.72 : -999;
-      var yFocus = pointer ? pointer.y : showHighlight ? h * 0.25 : -999;
       for (var x = cell / 2; x < w; x += cell) {
         for (var y = cell / 2; y < h; y += cell) {
-          var dMouse = Math.hypot(x - xFocus, y - yFocus);
+          var dMouse = Math.hypot(x - mx, y - my);
           var base = 0.1 + 0.07 * Math.sin(x * 0.012 + y * 0.02);
           var near = Math.max(0, 1 - dMouse / 220);
           var a = Math.min(0.6, base + near * 0.55);
@@ -396,36 +389,17 @@
       }
     }
     window.__drawDither = drawDither;
-    function scheduleDraw() {
-      if (drawPending) return;
-      drawPending = true;
-      window.requestAnimationFrame(function () {
-        drawPending = false;
-        drawDither();
-      });
-    }
-    function moveFocus(point) {
-      var bounds = cv.getBoundingClientRect();
-      pointer = { x: point.clientX - bounds.left, y: point.clientY - bounds.top };
-      scheduleDraw();
-    }
-    if (reduced) {
-      window.addEventListener('resize', drawDither);
-      drawDither();
-      return;
-    }
-    hero.addEventListener('pointerdown', moveFocus);
-    hero.addEventListener('pointermove', moveFocus);
-    hero.addEventListener('pointerleave', function (event) {
-      if (event.pointerType === 'touch') return;
-      pointer = null;
-      scheduleDraw();
+    var hero = cv.parentElement;
+    hero.addEventListener('pointermove', function (e) {
+      var r = cv.getBoundingClientRect();
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+      if (!dicking) {
+        dicking = true;
+        window.requestAnimationFrame(function () { drawDither(); dicking = false; });
+      }
     });
-    function trackTouch(event) {
-      if (event.targetTouches.length === 1) moveFocus(event.targetTouches[0]);
-    }
-    hero.addEventListener('touchstart', trackTouch, { passive: true });
-    hero.addEventListener('touchmove', trackTouch, { passive: true });
+    hero.addEventListener('pointerleave', function () { mx = -999; my = -999; drawDither(); });
     window.addEventListener('resize', drawDither);
     drawDither();
   })();
