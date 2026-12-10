@@ -1,0 +1,56 @@
+{
+  "title": "skyzzp的博客",
+  "subtitle": "Coding、Reading与Life",
+  "description": "记录学习、项目与一些不成熟的想法。",
+  "author": "skyzzp",
+  "email": "",
+  "githubUsername": "skyzzp",
+  "repository": "skyzzp.github.io",
+  "siteUrl": "https://skyzzp.github.io",
+  "basePath": "",
+  "language": "zh-CN",
+  "avatar": "assets/avatar.svg",
+  "defaultCategory": "随笔",
+  "footerNote": "",
+  "hero": {
+    "eyebrow": "最近在写",
+    "title": "把想清楚的事<br><span class=\"accent\">写下来</span>。",
+    "desc": "这里是我的数字家园：关于代码、阅读与生活的一些笔记，在纷乱的时代留一片清净。"
+  },
+  "about": {
+    "tags": ["前端", "Node.js", "阅读", "跑步", "写作"]
+  },
+  "nav": [
+    { "name": "首页", "url": "/" },
+    { "name": "归档", "url": "/archive/" },
+    { "name": "标签", "url": "/tags/" },
+    { "name": "关于", "url": "/about/" }
+  ],
+  "socials": [
+    { "name": "GitHub", "url": "https://github.com/skyzzp", "icon": "github" },
+    { "name": "RSS", "url": "/feed.xml", "icon": "rss" },
+    { "name": "邮箱", "url": "mailto:skyzzp2@gmail.com", "icon": "mail" }
+  ],
+  "features": {
+    "search": true,
+    "toc": true,
+    "readingProgress": true,
+    "readingTime": true
+  },
+  "giscus": {
+    "enabled": false,
+    "repo": "skyzzp/skyzzp.github.io",
+    "repoId": "",
+    "category": "Announcements",
+    "categoryId": "",
+    "mapping": "pathname",
+    "theme": "preferred_color_scheme"
+  },
+  "theme": {
+    "accent": "#2f5bff",
+    "accentDark": "#6b8fff",
+    "fontSans": "",
+    "fontSerif": "",
+    "fontMono": ""
+  }
+}

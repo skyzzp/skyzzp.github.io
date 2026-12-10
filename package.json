@@ -1,0 +1,16 @@
+{
+  "name": "my-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "零依赖的静态博客，托管在 GitHub Pages",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs",
+    "dev": "node serve.mjs --watch",
+    "start": "node serve.mjs",
+    "new": "node new-post.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

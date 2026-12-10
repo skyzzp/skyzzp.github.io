@@ -1,0 +1,8 @@
+node_modules/
+dist/
+shots/
+.tmp-edge*/
+/tmp_*.mjs
+.DS_Store
+Thumbs.db
+*.log
