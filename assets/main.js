@@ -360,7 +360,7 @@
     var ctx = cv.getContext('2d');
     if (!ctx) return;
     var hero = cv.parentElement;
-    var touchScreen = window.matchMedia('(any-pointer: coarse)');
+    var touchScreen = window.matchMedia('(any-pointer: coarse), (max-width: 760px)');
     var pointer = null;
     var drawPending = false;
     function drawDither() {
@@ -377,8 +377,9 @@
       ctx.clearRect(0, 0, w, h);
       var dark = root.dataset.theme === 'dark';
       var cell = 9;
-      var xFocus = pointer ? pointer.x : touchScreen.matches && !reduced ? w * 0.72 : -999;
-      var yFocus = pointer ? pointer.y : touchScreen.matches && !reduced ? h * 0.25 : -999;
+      var showHighlight = touchScreen.matches || navigator.maxTouchPoints > 0;
+      var xFocus = pointer ? pointer.x : showHighlight ? w * 0.72 : -999;
+      var yFocus = pointer ? pointer.y : showHighlight ? h * 0.25 : -999;
       for (var x = cell / 2; x < w; x += cell) {
         for (var y = cell / 2; y < h; y += cell) {
           var dMouse = Math.hypot(x - xFocus, y - yFocus);
@@ -413,9 +414,8 @@
       drawDither();
       return;
     }
-    hero.addEventListener('pointermove', function (event) {
-      if (event.pointerType !== 'touch') moveFocus(event);
-    });
+    hero.addEventListener('pointerdown', moveFocus);
+    hero.addEventListener('pointermove', moveFocus);
     hero.addEventListener('pointerleave', function (event) {
       if (event.pointerType === 'touch') return;
       pointer = null;
