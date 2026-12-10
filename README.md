@@ -1,10 +1,12 @@
-# 陈同学的博客
+# skyzzp的博客
 
-一个**零依赖**的静态博客：用 Markdown 写文章，`node build.mjs` 生成静态页面，推送到 GitHub 后由 GitHub Actions 自动发布到 GitHub Pages。
+**Coding、Reading and Life**
 
-没有框架、没有 `node_modules`、不需要数据库和服务器；所有页面在构建时就已经是最终的 HTML。
+记录学习、项目与一些不成熟的想法。
 
-![首页预览](docs/preview.png)
+一个**零依赖**的静态博客：用 Markdown 写文章，`node build.mjs` 生成静态页面，推送到 GitHub 后由 GitHub Actions 自动发布到 GitHub Pages。所有页面在构建时就已经是最终的 HTML。
+
+[访问线上博客](https://skyzzp.github.io/)
 
 ## 特点
 
@@ -20,33 +22,31 @@
 需要 Node.js 18 或更高版本（不需要 `npm install`）。
 
 ```bash
-node serve.mjs                      # 本地预览 http://127.0.0.1:4000
-node serve.mjs --watch              # 改 content/、assets/ 自动重建
-node build.mjs                      # 只构建，输出到 dist/
-node check.mjs                      # 自检：坏链接、未闭合标签、残留模板变量
-node new-post.mjs "文章标题" --tags 前端,工具   # 新建一篇草稿
+node serve.mjs                      
+node serve.mjs --watch             
+node build.mjs                    
+node check.mjs                    
+node new-post.mjs "文章标题" --tags 前端,工具   
 ```
 
-## 第一次使用，改这几处
+## 修改博客内容
 
-1. **`blog.config.json`**：站点标题、副标题、作者、`githubUsername`、`repository`、`siteUrl`、首页文案（`hero`）。全部字段见下方说明。
-   也可以运行 `node setup.mjs --user 你的用户名 --name 你的名字` 一次性替换占位符（不带参数会进入交互问答）。
-2. **`assets/avatar.svg`**：把里面的图形换成你自己的头像（也可以直接替换成 `avatar.png`，再改配置里的 `avatar` 路径）。
-3. **`assets/favicon.svg`**：站点图标。
-4. **`content/pages/about.md`**：关于页正文。
-5. 删掉 `content/posts/` 里的示例文章，换成你自己的。
+- 站点标题、副标题、简介、导航和首页文案在 [blog.config.json](blog.config.json)。
+- 博客文章在 [content/posts/](content/posts/)，关于页正文在 [content/pages/about.md](content/pages/about.md)。
+- 头像和站点图标分别在 [assets/avatar.svg](assets/avatar.svg) 和 [assets/favicon.svg](assets/favicon.svg)。
+- 样式在 [assets/style.css](assets/style.css)，页面模板在 [lib/templates.mjs](lib/templates.mjs)。
 
 ## 目录结构
 
 ```
 my-blog/
-├─ blog.config.json          # 站点配置（标题、作者、导航、评论…）
-├─ build.mjs                 # 构建入口：读取内容 → 渲染 → 输出 dist/
+├─ blog.config.json          # 站点配置
+├─ build.mjs                 # 构建入口：读取内容 → 渲染 → 输出 
 ├─ serve.mjs                 # 本地预览服务器
 ├─ check.mjs                 # 构建产物自检
 ├─ new-post.mjs              # 新建文章
 ├─ lib/
-│  ├─ markdown.mjs           # 自己实现的 Markdown 渲染器（GFM 表格、任务列表、代码块…）
+│  ├─ markdown.mjs           # 自己实现的 Markdown 渲染器
 │  ├─ highlight.mjs          # 轻量代码高亮
 │  └─ templates.mjs          # 页面模板（首页、文章、归档、标签、关于、404）
 ├─ content/
@@ -86,47 +86,13 @@ draft: false
 
 支持常用的 GFM 语法：表格、任务列表、删除线、脚注风格的引用块、行内 HTML（`<details>` 折叠块等），以及 ` ```js ` 围栏代码块（带行号、语言标签和复制按钮）。
 
-## 配置说明（blog.config.json）
 
-| 字段 | 说明 |
-| --- | --- |
-| `title` / `subtitle` / `description` | 站点标题、副标题、SEO 描述 |
-| `author` | 作者名，显示在页脚和文章页 |
-| `githubUsername` | GitHub 用户名，用于自动推导站点地址 |
-| `repository` | 仓库名。`<user>.github.io` 表示用户主页仓库；其他名字会作为项目子路径 |
-| `siteUrl` | 站点完整地址（含 `https://`）。留空时按 `githubUsername` 推导 |
-| `basePath` | 子路径，一般留空；项目仓库会自动推导为 `/<repo>`，CI 里也会自动传 |
-| `language` | 页面语言，如 `zh-CN` |
-| `avatar` | 头像路径，默认 `assets/avatar.svg` |
-| `hero` | 首页文案：`eyebrow`、`title`、`desc`；`title` 里可以直接写 `<br>`、`<span class="accent">` 做强调 |
-| `nav` | 顶部导航，数组，每项 `{ name, url }` |
-| `socials` | 头部 / 页脚图标，每项 `{ name, url, icon }`，`icon` 支持 `github`、`rss`、`mail` |
-| `features` | 开关：`search`、`toc`、`readingProgress`、`readingTime` |
-| `giscus` | 评论配置：`enabled`、`repo`、`repoId`、`category`、`categoryId`；`enabled: false` 时不显示评论区 |
-| `theme` | 主题色与字体，一般不用改 |
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建仓库：
-   - 想用 `https://<用户名>.github.io` 直接访问：仓库名必须是 `<用户名>.github.io`；
-   - 想用 `https://<用户名>.github.io/<仓库名>/` 访问：仓库名随意。
-2. 把本项目推上去（`main` 分支）：
+本仓库的 Pages 发布来源已设为 **GitHub Actions**。推送到 `main` 后，[部署工作流](.github/workflows/deploy.yml) 会构建 `dist/` 并发布到 [线上博客](https://skyzzp.github.io/)。
 
-   ```bash
-   git init
-   git add .
-   git commit -m "init blog"
-   git branch -M main
-   git remote add origin https://github.com/<用户名>/<仓库名>.git
-   git push -u origin main
-   ```
-
-3. 打开仓库 **Settings → Pages**，把 **Source** 选为 **GitHub Actions**。
-4. 之后每次 `git push`，Actions 会自动构建并发布，通常一分钟左右生效。
-
-> 仓库名不是 `<用户名>.github.io` 时，站点在子路径 `/仓库名/` 下。构建脚本会自动处理（CI 通过 `BLOG_BASE_PATH` 传入），不需要手改配置。
->
-> 如果你在 `blog.config.json` 里写的 `repository` 与真实仓库不一致也没关系，CI 会以实际仓库名为准。
+发布前可以运行 `node build.mjs` 和 `node check.mjs`。提交源文件后运行 `git push`，部署进度可在 [Actions](https://github.com/skyzzp/skyzzp.github.io/actions) 查看。
 
 ## 自定义域名
 
