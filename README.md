@@ -121,7 +121,7 @@ draft: false
 2. 把 `blog.config.json` 里的 `siteUrl` 改成 `https://你的域名`，`basePath` 留空。
 3. 重新 push 一次即可。
 
-## 评论（giscus，可选）
+## 评论
 
 本站用 [giscus](https://giscus.app/) 做评论，基于 GitHub Discussions，免费且无广告：
 
@@ -130,33 +130,6 @@ draft: false
 3. 重新构建部署。
 
 留空则文章页不渲染评论区。
-
-## 常用命令
-
-| 命令 | 作用 |
-| --- | --- |
-| `node serve.mjs` | 本地预览（默认 4000 端口，可用 `--port 8080`） |
-| `node serve.mjs --watch` | 预览 + 内容变化自动重建 + 浏览器自动刷新；写作台在 `/write` |
-| `node build.mjs` | 生成 `dist/`（加 `--drafts` 可把草稿也渲染进去） |
-| `node check.mjs` | 检查产物里的坏链接、标签未闭合、残留占位符 |
-| `node test.mjs` | front matter、图片落盘等工具函数的自测 |
-| `node new-post.mjs "标题"` | 新建草稿文章 |
-| `node publish.mjs` | 列出待发布草稿；加文件名则发布该篇 |
-| `node setup.mjs` | 一次性替换用户名、仓库、邮箱等占位符，并记录 node 路径 |
-
-## 常见问题
-
-**构建出来是 404 / 样式丢失？**
-项目仓库必须部署在 `/<仓库名>/` 子路径下。本地构建时脚本会根据 `repository` 自动推导；如果你改过目录结构，请检查 `blog.config.json` 里的 `basePath`。
-
-**中文标题的 URL 很长？**
-默认用文件名做 slug（中文会保留）。想要英文 URL，把文件重命名为 `2026-12-09-my-post.md`，或在 front matter 里写 `slug: my-post`。
-
-**草稿不想发布？**
-front matter 里保持 `draft: true`，或用 `new-post.mjs` 生成的文章默认就是草稿；改成 `false` 再推送。
-
-**想加图片？**
-把图片放进 `content/posts/<文章文件名>.assets/`，正文里写 `![说明](图片名.png)` 即可，构建时会复制到文章目录下。
 
 ## 许可
 
