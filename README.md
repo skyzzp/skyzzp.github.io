@@ -22,12 +22,22 @@
 需要 Node.js 18 或更高版本（不需要 `npm install`）。
 
 ```bash
-node serve.mjs                      
-node serve.mjs --watch             
-node build.mjs                    
-node check.mjs                    
-node new-post.mjs "文章标题" --tags 前端,工具   
+node serve.mjs                      # 本地预览
+node serve.mjs --watch              # 预览 + 改完自动刷新（草稿也可见）
+node build.mjs                      # 生成 dist/
+node check.mjs                      # 检查产物
+node new-post.mjs "文章标题" --tags 前端,工具
+node publish.mjs                    # 列出草稿，或指定文件发布
+node test.mjs                       # 工具函数的自测
 ```
+
+启动 `--watch` 后打开 **http://127.0.0.1:4000/write** 就是本地写作台：
+
+- 左侧写 Markdown，右侧用和线上完全同一个渲染器实时预览
+- 草稿直接可见，不用先改 `draft`
+- 图片可以粘贴或拖进来，自动落到这篇文章的资源目录并插入引用
+- 自动保存（停止输入约 1 秒），`Ctrl+S` 立即保存，`Ctrl+B` / `Ctrl+I` 加粗斜体
+- 点「发布到 GitHub」，会把当前文章和正文引用的文章配图推送到 GitHub 的 main。推送成功才更新草稿状态；GitHub Pages 随后自动部署。写作台只在本地存在，不会进 dist/
 
 ## 修改博客内容
 
@@ -42,15 +52,22 @@ node new-post.mjs "文章标题" --tags 前端,工具
 my-blog/
 ├─ blog.config.json          # 站点配置
 ├─ build.mjs                 # 构建入口：读取内容 → 渲染 → 输出 
-├─ serve.mjs                 # 本地预览服务器
+├─ serve.mjs                 # 本地预览服务器 + /write 写作台的接口
 ├─ check.mjs                 # 构建产物自检
-├─ new-post.mjs              # 新建文章
+├─ test.mjs                  # front matter / 图片等工具函数的自测
+├─ new-post.mjs              # 新建草稿
+├─ publish.mjs               # 把草稿改为正式文章
 ├─ lib/
 │  ├─ markdown.mjs           # 自己实现的 Markdown 渲染器
 │  ├─ highlight.mjs          # 轻量代码高亮
-│  └─ templates.mjs          # 页面模板（首页、文章、归档、标签、关于、404）
+│  ├─ templates.mjs          # 页面模板（首页、文章、归档、标签、关于、404）
+│  ├─ frontmatter.mjs        # front matter 解析与局部改写（构建和写作台共用）
+│  └─ assets.mjs             # 文章配图的落盘与路径生成
+├─ tools/
+│  └─ writer.html            # 写作台页面（只由 serve.mjs 提供，不进 dist/）
 ├─ content/
 │  ├─ posts/                 # 文章，一篇一个 .md
+│  │  └─ <slug>.assets/      # 这篇文章的配图，构建时复制到 /posts/<slug>/assets/
 │  └─ pages/about.md         # 关于页
 ├─ assets/                   # 样式、脚本、头像、图标（会原样复制到 dist/assets/）
 ├─ .github/workflows/deploy.yml  # GitHub Pages 自动部署
@@ -59,7 +76,11 @@ my-blog/
 
 ## 写文章
 
-在 `content/posts/` 下新建 `YYYY-MM-DD-slug.md`，开头是一段 front matter：
+两种方式，效果一样：
+
+**用写作台**——`node serve.mjs --watch` 后打开 http://127.0.0.1:4000/write。新建、编辑、插图、预览、发布都在一个页面里完成。
+
+**用编辑器**——在 `content/posts/` 下新建 `YYYY-MM-DD-slug.md`，开头是一段 front matter：
 
 ```markdown
 ---
@@ -115,11 +136,13 @@ draft: false
 | 命令 | 作用 |
 | --- | --- |
 | `node serve.mjs` | 本地预览（默认 4000 端口，可用 `--port 8080`） |
-| `node serve.mjs --watch` | 预览 + 监听内容变化自动重建 |
-| `node build.mjs` | 生成 `dist/` |
+| `node serve.mjs --watch` | 预览 + 内容变化自动重建 + 浏览器自动刷新；写作台在 `/write` |
+| `node build.mjs` | 生成 `dist/`（加 `--drafts` 可把草稿也渲染进去） |
 | `node check.mjs` | 检查产物里的坏链接、标签未闭合、残留占位符 |
+| `node test.mjs` | front matter、图片落盘等工具函数的自测 |
 | `node new-post.mjs "标题"` | 新建草稿文章 |
-| `node setup.mjs` | 一次性替换用户名、仓库、邮箱等占位符 |
+| `node publish.mjs` | 列出待发布草稿；加文件名则发布该篇 |
+| `node setup.mjs` | 一次性替换用户名、仓库、邮箱等占位符，并记录 node 路径 |
 
 ## 常见问题
 
