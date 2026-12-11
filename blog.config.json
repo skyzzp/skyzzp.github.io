@@ -38,11 +38,11 @@
     "readingTime": true
   },
   "giscus": {
-    "enabled": false,
+    "enabled": true,
     "repo": "skyzzp/skyzzp.github.io",
-    "repoId": "",
+    "repoId": "R_kgDOWOVyUQ",
     "category": "Announcements",
-    "categoryId": "",
+    "categoryId": "DIC_kwDOWOVyUc4DNJWF",
     "mapping": "pathname",
     "theme": "preferred_color_scheme"
   },
