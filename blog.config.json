@@ -15,7 +15,7 @@
   "hero": {
     "eyebrow": "最近在写",
     "title": "把乱七八糟的事<br><span class=\"accent\">记下来</span>。",
-    "desc": "这里是我的数字家园：关于代码、阅读与生活的一些笔记，在纷乱的时代留一片清净。"
+    "desc": "这里是我的 digital hometown：关于代码、阅读与生活的一些笔记，在纷乱的时代留一片清净。"
   },
   "about": {
     "tags": ["前端", "Node.js", "阅读", "写作"]
