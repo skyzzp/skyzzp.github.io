@@ -1300,6 +1300,8 @@ html[data-theme="dark"] .icon-moon {
   margin-bottom: 0;
 }
 
+.post-body p { white-space: pre-wrap; white-space: break-spaces; }
+
 .prose p {
   margin: 1.15em 0;
 }
