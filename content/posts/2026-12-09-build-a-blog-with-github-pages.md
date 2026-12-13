@@ -2,8 +2,8 @@
 title: 用 GitHub Pages 搭一个自己的博客
 date: 2026-12-11 20:03
 publishedAt: 2026-12-10T22:48:05+08:00
-lastPushedAt: 2026-12-11T20:04:02+08:00
-tags: [GitHub Pages, 前端, 教程]
+lastPushedAt: 2026-12-13T16:37:22+08:00
+tags: [前端, 教程]
 categories: [技术]
 cover: /assets/github-pages-blog-cover.jpg
 summary: 不租服务器、不买域名、低成本，把 Markdown 变成一个有归档、有标签、能全文搜索的静态博客。
