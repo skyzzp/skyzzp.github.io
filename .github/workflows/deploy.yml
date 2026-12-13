@@ -41,6 +41,7 @@ jobs:
         run: node build.mjs
         env:
           BLOG_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          BLOG_RESOLVE_LINK_TITLES: '1'
 
       - name: 上传产物
         uses: actions/upload-pages-artifact@v3

@@ -9,12 +9,14 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-import { renderMarkdown, htmlToText, stripInline } from './lib/markdown.mjs';
+import { htmlToText, stripInline } from './lib/markdown.mjs';
+import { renderLabeledMarkdown } from './lib/link-labels.mjs';
 import * as T from './lib/templates.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
 const CONTENT = path.join(ROOT, 'content');
+const RESOLVE_LINK_TITLES = process.env.BLOG_RESOLVE_LINK_TITLES === '1';
 const INCLUDE_DRAFTS = process.argv.includes('--drafts');
 
 /* ------------------------------------------------------------------ */
@@ -172,7 +174,8 @@ async function loadPosts(site) {
         ? [String(data.categories)]
         : [];
 
-    const rendered = renderMarkdown(body, {
+    const rendered = await renderLabeledMarkdown(body, {
+      network: RESOLVE_LINK_TITLES && data.draft !== true,
       resolveUrl: (u) => site.url(u),
     });
 
@@ -216,7 +219,7 @@ async function loadPage(site, name) {
   if (!(await exists(file))) return null;
   const raw = await fs.readFile(file, 'utf8');
   const { data, body } = parseFrontMatter(raw);
-  const rendered = renderMarkdown(body, { resolveUrl: (u) => site.url(u) });
+  const rendered = await renderLabeledMarkdown(body, { network: RESOLVE_LINK_TITLES && data.draft !== true, resolveUrl: (u) => site.url(u) });
   return {
     title: data.title ? String(data.title) : name,
     subtitle: data.subtitle ? String(data.subtitle) : '',
