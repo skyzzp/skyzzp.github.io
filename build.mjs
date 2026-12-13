@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 import { htmlToText, stripInline } from './lib/markdown.mjs';
 import { renderLabeledMarkdown } from './lib/link-labels.mjs';
-import { publicationParts } from './lib/publication-date.mjs';
+import { displayPublicationParts, publicationParts } from './lib/publication-date.mjs';
 import * as T from './lib/templates.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -157,7 +157,8 @@ async function loadPosts(site) {
     const slug = String(data.slug || stem.replace(/^\d{4}-\d{2}-\d{2}-/, '')).trim();
 
     const published = publicationParts(data.publishedAt);
-    let date = published || parseDate(data.date);
+    const shown = displayPublicationParts(data);
+    let date = shown || parseDate(data.date);
     if (!date) {
       const fromName = stem.match(/^(\d{4})-(\d{2})-(\d{2})/);
       if (fromName) date = { y: +fromName[1], mo: +fromName[2], d: +fromName[3], hh: 0, mm: 0 };
@@ -181,7 +182,7 @@ async function loadPosts(site) {
       resolveUrl: (u) => site.url(u),
     });
 
-    const visibleTime = published ? ' ' + pad(published.hh) + ':' + pad(published.mm) : '';
+    const visibleTime = shown ? ' ' + pad(shown.hh) + ':' + pad(shown.mm) : '';
     const plain = htmlToText(rendered.html);
     const wordCount = plain.replace(/\s/g, '').length;
     let summary = data.summary ? String(data.summary) : '';
@@ -197,6 +198,7 @@ async function loadPosts(site) {
       url: `/posts/${encodeURIComponent(slug)}/`,
       isoDate: `${date.y}-${pad(date.mo)}-${pad(date.d)}`,
       publishedAt: published?.iso || null,
+      displayTime: shown?.iso || null,
       dateLabel: `${date.y} 年 ${date.mo} 月 ${date.d} 日${visibleTime}`,
       dateShort: `${pad(date.mo)}-${pad(date.d)}`,
       sortKey: (date.y * 100000000 + date.mo * 1000000 + date.d * 10000 + date.hh * 100 + date.mm) * 100 + (date.ss || 0),
@@ -370,7 +372,7 @@ async function main() {
       <title>${escapeXml(p.title)}</title>
       <link>${site.abs(p.url)}</link>
       <guid isPermaLink="true">${site.abs(p.url)}</guid>
-      <pubDate>${new Date(p.publishedAt || `${p.isoDate}T08:00:00+08:00`).toUTCString()}</pubDate>
+      <pubDate>${new Date(p.displayTime || `${p.isoDate}T08:00:00+08:00`).toUTCString()}</pubDate>
       <description>${escapeXml(p.summary)}</description>
     </item>`
     )

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { choosePublicationStamp, publicationParts } from '../lib/publication-date.mjs';
+import { choosePublicationStamp, displayPublicationParts, publicationParts } from '../lib/publication-date.mjs';
 
 test('an unpublished draft uses the publishing instant in Beijing time, not draft date', () => {
   const now = new Date('2026-12-12T16:04:57Z');
@@ -19,4 +19,10 @@ test('display parts are based on timezone and permit day rollover', () => {
     iso: '2026-12-13T00:01:07+08:00', y: 2026, mo: 12, d: 13, hh: 0, mm: 1, ss: 7,
   });
   assert.equal(publicationParts('2026-12-13'), null);
+});
+
+test('display uses most recent push while preserving the first published date as fallback', () => {
+  const publishedAt = '2026-12-13T16:24:04+08:00';
+  assert.equal(displayPublicationParts({publishedAt,lastPushedAt:'2026-12-14T00:00:03+08:00'}).iso,'2026-12-14T00:00:03+08:00');
+  assert.equal(displayPublicationParts({publishedAt,lastPushedAt:'bad value'}).iso,publishedAt);
 });
