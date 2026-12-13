@@ -663,17 +663,17 @@ html[data-theme="dark"] .icon-moon {
   content: none;
 }
 
-.hero-feature-media img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s var(--ease);
+.hero-feature-media.has-image {
+  height: clamp(210px, 28vw, 380px);
 }
 
-.hero-feature:hover .hero-feature-media img {
-  transform: scale(1.03);
+.hero-feature-media.has-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .hero-feature-cat {
@@ -2946,6 +2946,11 @@ html[data-theme="dark"] .icon-moon {
 
   .hero-feature-media {
     aspect-ratio: 16 / 10;
+  }
+
+  .hero-feature-media.has-image {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .feed-head h2 {
