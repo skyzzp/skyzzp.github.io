@@ -1,6 +1,7 @@
 ---
 title: 用 GitHub Pages 搭一个自己的博客
 date: 2026-12-11 20:03
+publishedAt: 2026-12-10T22:48:05+08:00
 tags: [GitHub Pages, 前端, 教程]
 categories: [技术]
 cover: /assets/github-pages-blog-cover.jpg
