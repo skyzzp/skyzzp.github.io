@@ -3186,3 +3186,5 @@ html[data-theme="dark"] .icon-moon {
     text-decoration: none;
   }
 }
+
+.post-body a.bare-link { overflow-wrap: anywhere; }
